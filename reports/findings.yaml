@@ -37,24 +37,24 @@ data_issues:
 
 tracking:
   experiment_name: "mp051-fuel-sales"
-  best_run_id: "9563fff16b014467a27c543ba30b72ae"        # the MLflow run id of your v1 model
+  best_run_id: "f073c459e8a64f0c89ac21abe4db373f"        # the MLflow run id of your v1 model
   registered_model_name: "mp051-fuel-model"
-  champion_version: 1
+  champion_version: 2
 
 monitoring:
   psi:                     # cleaned train.csv vs later.csv, 10 bins
-    highway_distance_km: null
-    nearby_pumps: null
-    price_rs: null
-    trucks_passing: null
-    temp_c: null
-    staff: null
-  most_drifted_feature: null
+    highway_distance_km: 0.0596
+    nearby_pumps: 0.0261
+    price_rs: 0.0333
+    trucks_passing: 6.8067
+    temp_c: 0.257
+    staff: 0.0308
+  most_drifted_feature: "trucks_passing"  
   mae_by_group:            # v1 on later.csv, per value of zone
-    'Highway': null
-    'City': null
-    'Industrial': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+    'Highway': 12866.02
+    'City': 4017.63
+    'Industrial': 3717.5
+  worst_served_group: "Highway"
+  mae_v1_on_check: 6669.08   # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 2677.43   # v2 on the same rows
+  decision: "promote"         # promote or keep

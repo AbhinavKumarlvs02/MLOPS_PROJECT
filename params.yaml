@@ -1,0 +1,27 @@
+data:
+  raw_train: "data/raw/train.csv"
+  raw_later: "data/raw/later.csv"
+  holdout: "data/raw/holdout_features.csv"
+
+cleaning:
+  leaking_col: "litres_from_tank_dip_next_day"
+  stuck_col: "temp_c"
+  stuck_value: 33.2
+  stuck_start: "2026-04-18"
+  stuck_end: "2026-05-07"
+
+monitoring:
+  psi_threshold: 0.20
+  num_bins: 10
+
+tracking:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "mp051-fuel-sales"
+  registered_model_name: "mp051-fuel-model"
+
+model:
+  test_size: 0.2
+  later_eval_size: 0.3
+  random_state: 42
+  export_path: "models/model.joblib"
+  predictions_path: "predictions/holdout_predictions.csv"
